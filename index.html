@@ -2,7 +2,7 @@
 <!--
   Sunkool dealer partnership landing page.
   Based on a free website template by 8B: https://8b.com/templates/kitfell/ (MIT License, see LICENSE)
-  Artwork from the Sunkool catalogue. Typography uses Inter (Google Fonts), falling back to the native system font stack.
+  Artwork from the Sunkool catalogue. Typography uses the bundled Golos Text variable font.
   Scroll motion: CSS scroll-driven animations and an inline script, no libraries.
 -->
 <html lang="en">
@@ -15,9 +15,15 @@
 <meta name="generator" content="8B Templates">
 <meta property="og:type" content="website"><meta property="og:title" content="Launch your own window film brand with Sunkool"><meta property="og:description" content="Sunkool supplies window films and PPF, builds websites for dealers under their own name, and helps film businesses grow across India."><meta property="og:image" content="images/Bentley.png"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="images/sunkool-badge.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+@font-face {
+  font-family: "Golos Text";
+  src: url("fonts/golos-text-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+</style>
 <style data-8b-part="layers">
 @layer tokens, base, atoms, layout, sections, scenes;
 </style>
@@ -32,8 +38,8 @@
   --color-6: #4A5362;
   --color-7: #A7B4CA;
   --color-8: #E2EBF3;
-  --font-1: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-2: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-1: "Golos Text", "Segoe UI", Arial, sans-serif;
+  --font-2: "Golos Text", "Segoe UI", Arial, sans-serif;
   --radius-1: 999px;
   --radius-2: 28px;
   --radius-3: 18px;
@@ -199,7 +205,7 @@ h3 { font: 700 clamp(17px, 1.35vw, 20px)/1.25 var(--font-1); text-transform: upp
 #research { padding: var(--v) var(--g); overflow: clip; background: #101318; } #research .packs-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 #research > .head { justify-items: center; text-align: center; }
 .pack { padding: 0; } .pack img { width: 100%; aspect-ratio: 1.02; object-fit: cover; } .pack div { position: relative; margin-top: 16px; padding: 18px 8px 8px 18px; } .pack div::before { content: ""; position: absolute; inset: 0 auto auto 0; width: 94%; height: 2px; background: linear-gradient(90deg, var(--o), transparent); } .pack div::after { content: ""; position: absolute; inset: 0 auto auto 0; width: 2px; height: 100%; background: linear-gradient(var(--o), transparent); } .pack p { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--mute); }
-#tools { padding: var(--v) 0 0; background: #090D13; } #tools .head { padding-inline: var(--g); } .band { position: relative; padding: 0 var(--g); border-top: 1px solid #E5E8EC; } .band h3 { position: relative; z-index: 1; margin: 0 0 8px; padding: 24px 0 0 14px; border-left: 3px solid var(--b); font-size: clamp(17px, 1.7vw, 24px); } .band p { max-width: 42em; margin: 0 0 24px 17px; color: var(--mute); font-size: 15px; line-height: 1.5; }
+#tools { padding: var(--v) 0 0; background: #090D13; } #tools .head { padding-inline: var(--g); } #tools .head h2 { text-align: center; } .band { position: relative; padding: 0 var(--g); border-top: 1px solid #E5E8EC; } .band h3 { position: relative; z-index: 1; margin: 0 0 8px; padding: 24px 0 0 14px; border-left: 3px solid var(--b); font-size: clamp(17px, 1.7vw, 24px); } .band p { max-width: 42em; margin: 0 0 24px 17px; color: var(--mute); font-size: 15px; line-height: 1.5; }
 #digital { background: #030A12; } .dg-hero { display: flex; flex-direction: column; overflow: clip; } .dg-hero > img { width: 100%; height: auto; margin-top: -1vw; mask: linear-gradient(transparent, #000 16%, #000 90%, transparent); } .dg-text { position: relative; z-index: 1; display: grid; gap: 18px; padding: var(--v) var(--g) 0; }
 .panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 0; margin: 10px var(--g) 0; padding: 40px clamp(8px, 2vw, 28px); background: rgb(2 5 9 / .8); border: solid var(--b); border-width: 0 3px; } .panel li, .reasons li { display: grid; grid-template-columns: 54px 1fr; gap: 3px 18px; padding-inline: 20px; } .panel svg, .reasons svg { grid-row: span 2; width: 52px; height: 52px; } .panel p, .reasons p { color: var(--mute); font-size: 16px; line-height: 1.4; } .panel li:not(:nth-child(3n+1)) { border-left: 2px solid var(--o); }
 #digital .dg-hero > img { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; mask: linear-gradient(transparent, #000 16%, #000 90%, transparent); }
@@ -258,13 +264,13 @@ body { background: #fff; color: #17191d; font-family: var(--font-2); }
 #brand .path-desc { font-size: 13px; }
 @media (hover: hover) { #brand .path li:hover i { transform: translateY(-4px) scale(1.05); } }
 #brand .six { gap: 16px; padding-top: 0; }
-#brand .six li { position: relative; z-index: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 22px; border: 1px solid #eef1f5; border-radius: 20px; background: #fff; box-shadow: 0 16px 32px -26px rgb(23 25 29 / .38); transition: transform .3s ease, box-shadow .3s ease; }
+#brand .six li { position: relative; z-index: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 22px; border: 1px solid #eef1f5; border-radius: 20px; background: #fff; box-shadow: 0 16px 32px -26px rgb(23 25 29 / .38); text-align: center; transition: transform .3s ease, box-shadow .3s ease; }
 #brand .six li::before { content: ""; position: absolute; z-index: -1; top: -45%; right: -18%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(244 117 33 / .09), transparent 72%); }
 #brand .six li:nth-child(2n)::before { background: radial-gradient(circle, rgb(83 159 217 / .12), transparent 72%); }
 @media (hover: hover) { #brand .six li:hover { transform: translateY(-6px); box-shadow: 0 26px 40px -24px rgb(23 25 29 / .3); } #brand .six li:hover svg { transform: scale(1.08) rotate(-4deg); } }
 #brand .six svg { width: 46px; height: 46px; margin-top: 0; padding: 0; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--o), #ff9a52); box-shadow: 0 10px 20px -10px rgb(244 117 33 / .55); transition: transform .3s ease; }
 #brand .six li:nth-child(2n) svg { background: linear-gradient(135deg, var(--b), #7fc1ee); box-shadow: 0 10px 20px -10px rgb(83 159 217 / .55); }
-#brand .six h3 { align-self: flex-start; font-size: 15px; line-height: 1.3; letter-spacing: .02em; }
+#brand .six h3 { align-self: center; font-size: 15px; line-height: 1.3; letter-spacing: .02em; }
 #brand .six p { font-size: 14px; line-height: 1.5; color: #626b76; }
 #navigation .nav-logo { background: transparent; border-color: transparent; box-shadow: none; }
 #navigation .nav-cta { background: transparent; color: #17191d; box-shadow: none; }
@@ -273,9 +279,9 @@ body { background: #fff; color: #17191d; font-family: var(--font-2); }
 #navigation .nav-cta:hover .m-btn__label { color: #17191d; }
 #brand .left, #research, #tools, #digital, #why { color: #17191d; }
 .intro, .six p, .pack p, .panel p, .reasons p, .chev p { color: #626b76; }
-.dna { background: #fff; }
+.dna { background: #f7f8fa; }
 .dna img { object-position: center center; }
-#brand .dna img { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 72%, transparent 100%); }
+#brand .dna img { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 58%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 58%, transparent 100%); }
 .dna figcaption { color: #17191d; background: transparent; }
 #brand .dna figcaption { padding: clamp(24px, 5vw, 72px) var(--g) 0 clamp(24px, 4vw, 64px); }
 #brand .dna-copy { align-self: start; margin: 0; padding: 24px clamp(24px, 4vw, 64px); color: #454d56; background: #fff; }
@@ -286,7 +292,7 @@ body { background: #fff; color: #17191d; font-family: var(--font-2); }
 #research .pack div::before, .path li + li::before { background: linear-gradient(90deg, var(--o), #539fd9); }
 .lead { background: #fff; border-color: #d7dce2; }
 .panel { gap: 20px; padding: 0; background: transparent; border: 0; }
-.panel li { position: relative; z-index: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 22px; border: 1px solid #eef1f5; border-radius: 20px; background: #fff; box-shadow: 0 16px 32px -26px rgb(23 25 29 / .35); transition: transform .3s ease, box-shadow .3s ease; }
+.panel li { position: relative; z-index: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 22px; border: 1px solid #eef1f5; border-radius: 20px; background: #fff; box-shadow: 0 16px 32px -26px rgb(23 25 29 / .35); text-align: center; transition: transform .3s ease, box-shadow .3s ease; }
 .panel li::before { content: ""; position: absolute; z-index: -1; top: -45%; right: -18%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(244 117 33 / .09), transparent 72%); }
 .panel li:nth-child(even)::before { background: radial-gradient(circle, rgb(83 159 217 / .12), transparent 72%); }
 @media (hover: hover) { .panel li:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -22px rgb(23 25 29 / .28); } .panel li:hover svg { transform: scale(1.08) rotate(-4deg); } }
@@ -301,7 +307,7 @@ body { background: #fff; color: #17191d; font-family: var(--font-2); }
 .tool-grid .band::before { content: ""; position: absolute; z-index: -1; top: -45%; right: -18%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(244 117 33 / .09), transparent 72%); }
 .tool-grid .band:nth-child(2)::before { background: radial-gradient(circle, rgb(83 159 217 / .12), transparent 72%); }
 .tool-grid .band::after { content: counter(band-i, decimal-leading-zero); counter-increment: band-i; position: absolute; top: 16px; right: 20px; font: 800 13px/1 var(--font-1); color: #d7dce2; letter-spacing: .04em; }
-.tool-grid .band h3 { margin: 0; padding: 0; font-size: clamp(16px, 1.3vw, 19px); }
+.tool-grid .band h3 { margin: 0; padding: 0; border-left: 0; font-size: clamp(16px, 1.3vw, 19px); }
 .tool-grid .band p { margin: 0; }
 @media (hover: hover) { .tool-grid .band:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -22px rgb(23 25 29 / .28); } }
 @media (max-width: 900px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -321,6 +327,7 @@ body { background: #fff; color: #17191d; font-family: var(--font-2); }
 .service-content { padding: 22px 24px 26px; }
 .service-category { display: block; margin-bottom: 9px; color: #b64b00; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .service-card h3 { margin: 0; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.2; }
+#services .service-card:nth-child(3) h3 { text-align: center; }
 .service-card p { margin: 10px 0 0; color: #626b76; font-size: 15px; line-height: 1.55; }
 @media (max-width: 900px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { #services { padding-block: 64px; } .services-head { margin-bottom: 32px; text-align: left; } #services .services-head h2 { margin-inline: 0; } .services-grid { grid-template-columns: 1fr; gap: 16px; } .service-content { padding: 20px; } }
@@ -331,15 +338,15 @@ body { background: #fff; color: #17191d; font-family: var(--font-2); }
 #why { padding: var(--v) var(--g); background: #f7f8fa; color: #17191d; }
 #why .head { max-width: 760px; margin: 0 auto 40px; text-align: center; }
 #why .why-eyebrow { color: #b64b00; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
-#why .head h2 { margin: 12px 0; font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: .98; letter-spacing: -.04em; }
+#why .head h2 { margin: 12px 0; font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: .98; letter-spacing: -.04em; text-align: center; }
 #why .reasons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-inline: 0; }
-#why .reasons li { position: relative; z-index: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 26px 22px; border: 1px solid #eef1f5 !important; border-radius: 20px; background: #fff; box-shadow: 0 16px 34px -28px rgb(23 25 29 / .4); transition: transform .3s ease, box-shadow .3s ease; }
+#why .reasons li { position: relative; z-index: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 22px; border: 1px solid #eef1f5 !important; border-radius: 20px; background: #fff; box-shadow: 0 16px 34px -28px rgb(23 25 29 / .4); text-align: center; transition: transform .3s ease, box-shadow .3s ease; }
 #why .reasons li::before { content: ""; position: absolute; z-index: -1; top: -45%; right: -18%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(244 117 33 / .09), transparent 72%); }
 #why .reasons li:nth-child(2n)::before { background: radial-gradient(circle, rgb(83 159 217 / .12), transparent 72%); }
 @media (hover: hover) { #why .reasons li:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgb(23 25 29 / .32); } #why .reasons li:hover .reason-glyph { transform: scale(1.08) rotate(-4deg); } }
 #why .reason-glyph { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: linear-gradient(135deg, var(--o), #ff9a52); box-shadow: 0 10px 20px -10px rgb(244 117 33 / .55); font-size: 22px; font-style: normal; transition: transform .3s ease; }
 #why .reasons li:nth-child(2n) .reason-glyph { background: linear-gradient(135deg, var(--b), #7fc1ee); box-shadow: 0 10px 20px -10px rgb(83 159 217 / .55); }
-#why .reasons h3 { align-self: flex-start; padding: 0; border: 0; font-size: 16px; }
+#why .reasons h3 { align-self: center; padding: 0; border: 0; font-size: 16px; }
 #why .reasons p { margin: 0; color: #626b76; font-size: 14px; line-height: 1.5; }
 #contact .ct-side h2 { max-width: 12ch; font-size: clamp(2.3rem, 5vw, 4.5rem); line-height: .98; letter-spacing: -.04em; }
 #contact { background: #f7f8fa; }
@@ -373,7 +380,17 @@ body { background: #fff; color: #17191d; font-family: var(--font-2); }
   position: relative; height: var(--wf-length); background: var(--wf-bg);
 }
 .wf-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--wf-bg); }
-.wf-card { position: absolute; left: 50%; top: 50%; margin: 0; visibility: hidden; will-change: transform; overflow: hidden; }
+.wf-card {
+  position: absolute; left: 50%; top: 50%; margin: 0; visibility: hidden; will-change: transform; overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
 .wf-card img { display: block; width: 100%; height: auto; }
 .wf-card::after { content: ""; position: absolute; inset: -1px; background: var(--wf-bg); opacity: var(--fog, 0); }
 
@@ -406,7 +423,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <a class="skip" href="#main">Skip to content</a>
 <header id="navigation" class="nav">
   <a class="nav-logo" href="#home" aria-label="Sunkool, back to top"><img src="images/sunkool-badge.svg" alt="" width="36" height="36"><img src="images/sunkool-wordmark.svg" alt="Sunkool" width="112" height="26"></a>
-  <div class="nav-end"><a class="m-btn nav-cta solid" href="#contact" data-interest="dealer"><span class="m-btn__label">Become a Dealer</span><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
 </header>
 <main id="main">
 
@@ -415,14 +431,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <h1><picture><source media="(max-width: 760px)" srcset="images/Bentley-mobile.png"><img src="images/Bentley.png" alt="Black Bentley SUV with window film branding" width="1800" height="900" fetchpriority="high"></picture></h1>
   <div class="cv-copy">
     <p>Launch your own window film brand. Sunkool supplies the films, builds your website and supports your dealership under one roof.</p>
-    <div class="row"><a class="m-btn solid" href="#contact" data-interest="dealer"><span class="m-btn__label">Become a Dealer</span><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a><a class="m-btn " href="#digital" data-interest="website"><span class="m-btn__label">Get Your Own Website</span><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="row"><a class="m-btn solid" href="#contact" data-interest="dealer"><span class="m-btn__label">Supports your dealer network</span><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a><a class="m-btn " href="#digital" data-interest="website"><span class="m-btn__label">Get Your Own Website</span><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
 </section>
 
 <!-- Pages 2 and 3 -->
 <section id="brand">
   <div class="left">
-    <h2 data-8b-motion="rise" data-8b-split="lines" data-8b-enter="96%">FROM IDEA TO<br><em>BRAND DNA.</em></h2>
+    <h2 data-8b-motion="rise" data-8b-split="lines" data-8b-enter="96%">FROM IDEA TO<br>BRAND DNA.</h2>
     <p class="intro">We do more than supply glazing. We help define your brand, structure the range and plan how it enters the market.</p>
     <p class="cond">From concept to market</p>
     <ol class="path"><li><i>01</i><strong>Discover</strong><span class="path-desc">Define your goals</span></li><li><i>02</i><strong>Develop</strong><span class="path-desc">Curate your range</span></li><li><i>03</i><strong>Design</strong><span class="path-desc">Build your identity</span></li><li><i>04</i><strong>Launch</strong><span class="path-desc">Go to market</span></li></ol>
